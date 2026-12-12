@@ -61,10 +61,10 @@ export async function POST(req: NextRequest) {
     if (!Number.isInteger(number) || number < 1 || number > 99999)
       return NextResponse.json({ errorMessage: "回数は1回以上99999回以下にしてください" }, { status: 400 });
     const expiredAt = data.expiredAt;
-    if (expiredAt && (typeof expiredAt !== "string" || !/^\\d{4}-\\d{2}-\\d{2}$/.test(expiredAt) || Number.isNaN(Date.parse(expiredAt))))
+    if (expiredAt && (typeof expiredAt !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(expiredAt) || Number.isNaN(Date.parse(expiredAt))))
       return NextResponse.json({ errorMessage: "有効期限は正しい日付で入力してください" }, { status: 400 });
     const passCode = String(data.passCode ?? "");
-    if (!/^\\d{5}$/.test(passCode))
+    if (!/^\d{5}$/.test(passCode))
       return NextResponse.json({ errorMessage: "パスコードは5桁の数字で入力してください" }, { status: 400 });
 
     let serialNumber = "";
@@ -98,10 +98,10 @@ export async function POST(req: NextRequest) {
 export async function PUT(req: NextRequest) {
   try {
     const data = await req.json();
-    const serial = String(data.serialNumber ?? "").replace(/\\D/g, "");
+    const serial = String(data.serialNumber ?? "").replace(/\D/g, "");
     const pin = String(data.passCode ?? "");
-    if (!/^\\d{12}$/.test(serial)) return NextResponse.json({ errorMessage: "シリアル番号は12桁の数字で入力してください" }, { status: 400 });
-    if (!/^\\d{5}$/.test(pin)) return NextResponse.json({ errorMessage: "パスコードは5桁の数字で入力してください" }, { status: 400 });
+    if (!/^\d{12}$/.test(serial)) return NextResponse.json({ errorMessage: "シリアル番号は12桁の数字で入力してください" }, { status: 400 });
+    if (!/^\d{5}$/.test(pin)) return NextResponse.json({ errorMessage: "パスコードは5桁の数字で入力してください" }, { status: 400 });
 
     const coupon = await kv.get<Coupon>(serial);
     if (!coupon) return NextResponse.json({ errorMessage: "無効なシリアル番号です" }, { status: 404 });

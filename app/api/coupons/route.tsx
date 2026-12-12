@@ -159,7 +159,7 @@ export async function PUT(req: NextRequest) {
       "if remaining == 0 then obj.usedAt = ARGV[2] end",
       "redis.call('SET', KEYS[1], cjson.encode(obj))",
       "return remaining",
-    ].join("\\n");
+    ].join("\n");
 
     const result = Number(await kv.eval(
       script,
